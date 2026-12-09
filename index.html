@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09080f">
+  <meta name="description" content="SkyCast — a refined live weather dashboard.">
+  <title>SkyCast — Weather, Refined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="noise"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>skycast<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="live-indicator"><span></span> LIVE CONDITIONS</div>
+        <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">°C <i>/</i> °F</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="overline">YOUR WEATHER, IN FOCUS</p>
+        <h1>Atmosphere<br><span>at a glance.</span></h1>
+        <p class="intro-copy">A clearer view of what's happening outside.</p>
+      </div>
+      <div class="date-block">
+        <span class="date-label">TODAY</span>
+        <strong id="current-date">Loading date…</strong>
+      </div>
+    </section>
+
+    <section class="search-row" aria-label="Weather search">
+      <form id="search-form" class="search-box">
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="city-input" type="text" placeholder="Search a city or location…" autocomplete="off" aria-label="Search city" required>
+        <button type="submit" id="search-btn">Explore <span>↗</span></button>
+      </form>
+      <button type="button" id="location-btn" class="location-btn"><span>◎</span> Use my location</button>
+    </section>
+    <p id="status-message" class="status-message" role="status" aria-live="polite">Search for a city to see its latest conditions.</p>
+
+    <section id="weather-dashboard" class="weather-dashboard" hidden>
+      <div class="dashboard-grid">
+        <section class="hero-card">
+          <div class="hero-top">
+            <div>
+              <p class="card-kicker">CURRENT CONDITIONS</p>
+              <h2 id="city-name">London</h2>
+              <p id="country-name" class="location-subtitle">United Kingdom</p>
+            </div>
+            <div id="main-icon" class="hero-weather-icon" aria-hidden="true">☀</div>
+          </div>
+          <div class="hero-reading">
+            <div id="temperature" class="temperature">--°</div>
+            <div class="condition-copy">
+              <strong id="weather-description">Clear sky</strong>
+              <span>Feels like <b id="feels-like">--°</b></span>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <span><i class="status-pulse"></i> <span id="day-status">Daytime</span></span>
+            <span>LOCAL WEATHER</span>
+          </div>
+          <div class="hero-orbit orbit-a"></div>
+          <div class="hero-orbit orbit-b"></div>
+        </section>
+
+        <section class="metrics-panel" aria-label="Weather details">
+          <div class="panel-heading">
+            <div><p class="card-kicker">THE DETAILS</p><h2>Conditions</h2></div>
+            <span class="panel-index">01 / 04</span>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon">◌</span><span>HUMIDITY</span></div>
+              <strong id="humidity">--%</strong><small>Relative humidity</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon">〰</span><span>WIND SPEED</span></div>
+              <strong id="wind-speed">-- km/h</strong><small>Near-surface wind</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon">⌁</span><span>PRESSURE</span></div>
+              <strong id="pressure">-- hPa</strong><small>Surface pressure</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-icon">◉</span><span>PRECIPITATION</span></div>
+              <strong id="precipitation">-- mm</strong><small>Current precipitation</small>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div><p class="card-kicker">THE NEXT FEW HOURS</p><h2>Hourly outlook</h2></div>
+          <span class="section-note">NEXT 6 HOURS <b>↗</b></span>
+        </div>
+        <div id="hourly-grid" class="hourly-grid"></div>
+      </section>
+
+      <section class="forecast-section weekly-section">
+        <div class="section-heading">
+          <div><p class="card-kicker">PLAN A LITTLE FURTHER</p><h2>Five-day forecast</h2></div>
+          <span class="section-note">5 DAY VIEW <b>↗</b></span>
+        </div>
+        <div id="daily-grid" class="daily-grid"></div>
+      </section>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-art"><span>✳</span><i></i></div>
+      <p class="card-kicker">A WORLD OF WEATHER</p>
+      <h2>Find your atmosphere.</h2>
+      <p>Search for a city and get a thoughtful snapshot of the conditions around you.</p>
+    </section>
+
+    <footer class="footer">
+      <span>SKYCAST <b>©</b> <span id="footer-year"></span></span>
+      <span>CRAFTED BY <strong>AHMAD MUNTAJA ZUBAIR</strong></span>
+      <span>DATA BY OPEN-METEO</span>
+    </footer>
+  </main>
+</body>
+</html>
